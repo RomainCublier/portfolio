@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio de Romain Cublier — Finance & Quant, SKEMA Business School. Outils Python d'aide à la décision en investissement.">
+<meta property="og:title" content="Romain Cublier — Finance & Quant">
+<meta property="og:description" content="Étudiant en Finance & Quant à SKEMA. Je construis des outils d'aide à la décision en investissement.">
+<title>Romain Cublier — Finance & Quant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F5F0E8;
+    --ink: #0E0E0E;
+    --muted: #6B6860;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --border: rgba(14,14,14,0.12);
+    --card-bg: #FAFAF8;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Instrument Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; min-height: 100vh; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.05em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.03em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  section { padding: 0 48px; }
+  .section-wrap { max-width: 900px; margin: 0 auto; }
+  .section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 48px; padding-top: 100px; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold); letter-spacing: 0.1em; }
+  h2 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 600; letter-spacing: -0.01em; }
+  .section-line { flex: 1; height: 0.5px; background: var(--border); margin-bottom: 4px; }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding-top: 80px; padding-bottom: 60px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 28px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(52px, 7vw, 88px); font-weight: 700; line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 32px; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-desc { font-size: 17px; color: var(--muted); max-width: 520px; line-height: 1.75; font-weight: 300; margin-bottom: 48px; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px; background: var(--ink); color: var(--cream);
+    font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.05em;
+    text-decoration: none; border-radius: 2px; transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: #2a2a2a; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px; border: 1px solid var(--border); color: var(--ink);
+    font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 0.05em;
+    text-decoration: none; border-radius: 2px; background: transparent;
+    transition: border-color 0.2s, transform 0.1s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .scroll-hint { margin-top: 80px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; }
+  .scroll-line { width: 40px; height: 1px; background: var(--muted); animation: growLine 2s ease-in-out infinite; }
+  @keyframes growLine { 0%, 100% { width: 20px; opacity: 0.4; } 50% { width: 48px; opacity: 1; } }
+
+  .projects-grid { display: flex; flex-direction: column; }
+  .project-card {
+    border-top: 0.5px solid var(--border); padding: 40px 0;
+    display: grid; grid-template-columns: 220px 1fr; gap: 48px;
+  }
+  .project-card:last-child { border-bottom: 0.5px solid var(--border); }
+  .project-card:hover .project-title { color: var(--gold); }
+  .project-meta { display: flex; flex-direction: column; gap: 10px; }
+  .project-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 0.1em; }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600; line-height: 1.25; transition: color 0.2s; }
+  .project-status { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; margin-top: 4px; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #4CAF50; flex-shrink: 0; }
+  .status-dot.wip { background: var(--gold); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .project-modules { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .project-module { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); padding-left: 10px; border-left: 1.5px solid var(--gold-light); }
+  .project-body { display: flex; flex-direction: column; gap: 16px; }
+  .project-desc { font-size: 15px; color: var(--muted); line-height: 1.8; font-weight: 300; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 11px; padding: 4px 10px; border: 0.5px solid var(--border); border-radius: 2px; color: var(--muted); letter-spacing: 0.04em; background: var(--card-bg); }
+  .project-link { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--ink); text-decoration: none; letter-spacing: 0.05em; padding-top: 4px; transition: gap 0.2s, color 0.2s; }
+  .project-link:hover { gap: 10px; color: var(--gold); }
+  .project-link.disabled { color: var(--muted); cursor: default; pointer-events: none; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 80px; }
+  .skill-block { padding: 22px; border: 0.5px solid var(--border); background: var(--card-bg); border-radius: 2px; }
+  .skill-title { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .skill-list li { font-size: 13px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+  .skill-list li::before { content: '—'; color: var(--gold-light); font-family: 'DM Mono', monospace; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+
+  .contact-section { padding-bottom: 120px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; border: 0.5px solid var(--border); }
+  .contact-item { padding: 28px 32px; border-right: 0.5px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+  .contact-item:last-child { border-right: none; }
+  .contact-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .contact-value { font-size: 15px; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+  .contact-value:hover { color: var(--gold); }
+
+  footer { border-top: 0.5px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; }
+  footer span { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  .fade-up { opacity: 0; transform: translateY(20px); animation: fadeUp 0.6s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+
+  @media (max-width: 700px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 0 24px; }
+    .project-card { grid-template-columns: 1fr; gap: 16px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-item { border-right: none; border-bottom: 0.5px solid var(--border); }
+    .contact-item:last-child { border-bottom: none; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">RC_</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section>
+  <div class="hero">
+    <p class="hero-tag fade-up">Finance · Quant · Python</p>
+    <h1 class="fade-up delay-1">Romain<br><em>Cublier</em></h1>
+    <p class="hero-desc fade-up delay-2">
+      Étudiant en Finance & Quant à SKEMA Business School. Je construis des outils d'aide à la décision en investissement — à l'intersection du code et de la finance de marché.
+    </p>
+    <div class="hero-cta fade-up delay-3">
+      <a href="#projects" class="btn-primary">Voir les projets ↓</a>
+      <a href="https://www.linkedin.com/in/romain-cublier-7376472a0" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+    </div>
+    <div class="scroll-hint fade-up delay-4">
+      <span class="scroll-line"></span>
+      <span>scroll</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Projets</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-meta">
+          <span class="project-num">001</span>
+          <h3 class="project-title">AI Portfolio Generator</h3>
+          <span class="project-status"><span class="status-dot"></span>Déployé sur Streamlit</span>
+          <div class="project-modules">
+            <span class="project-module">Portfolio Generator</span>
+            <span class="project-module">ETF Due Diligence</span>
+            <span class="project-module">Asset Analysis</span>
+            <span class="project-module">Risk Lab</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">
+            L'utilisateur renseigne son capital, son niveau de risque (Very Low → Very High), son horizon d'investissement et des contraintes ESG optionnelles. Le moteur génère un portefeuille multi-actifs optimisé par maximisation du ratio de Sharpe (Markowitz MVO), projette les performances sur 10 000 simulations Monte Carlo (fourchette P10–P90), et applique des stress tests calibrés sur des crises historiques — 2008, COVID, choc Trump. Comparaison multi-benchmarks avec CAGR, Sharpe, Sortino, drawdown maximum.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Markowitz MVO</span>
+            <span class="tag">Monte Carlo</span>
+            <span class="tag">Stress Tests</span>
+            <span class="tag">yfinance</span>
+            <span class="tag">Streamlit</span>
+          </div>
+          <a href="https://gptportfolioapp-un4gn4dmoau7xjcdqraslf.streamlit.app" target="_blank" class="project-link">Ouvrir l'application →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-meta">
+          <span class="project-num">002</span>
+          <h3 class="project-title">QuantDesk</h3>
+          <span class="project-status"><span class="status-dot"></span>Déployé sur Streamlit</span>
+          <div class="project-modules">
+            <span class="project-module">Mon Portefeuille</span>
+            <span class="project-module">Analyse d'Actions</span>
+            <span class="project-module">Carte des Secteurs</span>
+            <span class="project-module">Méthodologie</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">
+            L'utilisateur entre ses positions (ticker + montant investi) et obtient un diagnostic complet : score de diversification basé sur la matrice de corrélation (HHI), décomposition de l'exposition par secteur GICS, thématique et géographie, ratios fondamentaux (PER, marges, solvabilité), et alertes par titre. La carte des secteurs visualise interactivement les dépendances cachées entre grandes valeurs et titres structurants.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Corrélation · HHI</span>
+            <span class="tag">Analyse fondamentale</span>
+            <span class="tag">GICS</span>
+            <span class="tag">Plotly</span>
+            <span class="tag">Streamlit</span>
+          </div>
+          <a href="https://portfolio-analysis-app-ihivmqho6pgysajrqpiybd.streamlit.app" target="_blank" class="project-link">Ouvrir l'application →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-meta">
+          <span class="project-num">003</span>
+          <h3 class="project-title">Portfolio AI Agent</h3>
+          <span class="project-status"><span class="status-dot wip"></span>En cours de développement</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">
+            Agent IA qui centralise le suivi d'un portefeuille — alertes sur les mouvements significatifs, newsletters par secteur et par valeur, synthèse des actualités filtrées selon les positions détenues. L'objectif : reproduire la veille matinale d'un gérant, de façon automatisée et personnalisée.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Claude API</span>
+            <span class="tag">NewsAPI</span>
+            <span class="tag">React</span>
+            <span class="tag">Agents IA</span>
+          </div>
+          <span class="project-link disabled">En développement…</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Compétences</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-block">
+        <p class="skill-title">Finance de marché</p>
+        <ul class="skill-list">
+          <li>Produits structurés</li>
+          <li>Dérivés &amp; taux fixes</li>
+          <li>Construction de portefeuille</li>
+          <li>Analyse crédit (Bpifrance)</li>
+          <li>Modélisation financière</li>
+        </ul>
+      </div>
+
+      <div class="skill-block">
+        <p class="skill-title">Finance quantitative</p>
+        <ul class="skill-list">
+          <li>Markowitz MVO · Sharpe</li>
+          <li>Monte Carlo (10k scénarios)</li>
+          <li>VaR · CVaR · Sortino</li>
+          <li>Stress tests historiques</li>
+          <li>Signaux RSI · momentum · ROE</li>
+        </ul>
+      </div>
+
+      <div class="skill-block">
+        <p class="skill-title">Tech &amp; Data</p>
+        <ul class="skill-list">
+          <li>Python · pandas · numpy</li>
+          <li>Streamlit · FastAPI · React</li>
+          <li>Dataiku · SQL</li>
+          <li>VBA · Excel (avancé)</li>
+          <li>GitHub · Vercel</li>
+        </ul>
+      </div>
+
+      <div class="skill-block">
+        <p class="skill-title">Certifications</p>
+        <ul class="skill-list">
+          <li>Bloomberg BMC</li>
+          <li>Bloomberg Finance Fundamentals</li>
+          <li>DataCamp — Python</li>
+          <li>DataCamp — Applied Finance</li>
+          <li>DataCamp — Excel</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-wrap contact-section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Contact</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <a href="mailto:romain.cublier@skema.edu" class="contact-value">romain.cublier@skema.edu</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/romain-cublier-7376472a0" target="_blank" class="contact-value">linkedin.com/in/romain-cublier</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Romain Cublier — 2026</span>
+  <span>SKEMA Business School · Paris</span>
+</footer>
+
+</body>
+</html>
